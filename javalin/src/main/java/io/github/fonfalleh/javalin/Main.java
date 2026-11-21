@@ -37,6 +37,7 @@ public class Main {
         javalinApp(songSearchHandler, indexer, templateEngine, solrClient).start(7070);
     }
 
+    // TODO do something clever with consumers of JavalinConfig?
     public static Javalin javalinApp(SongSearchHandler songSearchHandler, Indexer indexer, TemplateEngine templateEngine, SolrClient solrClient) {
         return Javalin.create(config -> {
             config.bundledPlugins.enableCors(cors -> {

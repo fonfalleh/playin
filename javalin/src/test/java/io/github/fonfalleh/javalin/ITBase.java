@@ -11,18 +11,23 @@ import org.mockito.Mockito;
 
 public abstract class ITBase {
 
-    Javalin app;
-    Indexer indexer;
     SolrClient solrClient;
+    Indexer indexer;
+    Javalin app;
 
     @BeforeEach
     void setup() {
         // TODO minimal setup? Or full E2E?
         solrClient = Mockito.spy(SolrClientFactory.getClient());
-
-        SongSearchHandler songSearchHandler = new SongSearchHandler(solrClient);
         indexer = new Indexer(Enrichers.getEnricherMap(), solrClient);
+        app = newAppInstance();
+    }
 
-        app = Main.javalinApp(songSearchHandler, indexer, Main.createTemplateEngine(), solrClient);
+    Javalin newAppInstance() {
+        return Main.javalinApp(
+                new SongSearchHandler(solrClient),
+                indexer,
+                Main.createTemplateEngine(),
+                solrClient);
     }
 }

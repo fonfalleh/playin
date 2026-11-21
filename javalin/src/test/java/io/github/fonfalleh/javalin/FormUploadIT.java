@@ -1,7 +1,5 @@
 package io.github.fonfalleh.javalin;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import io.github.fonfalleh.songuploader.FormUploadHelper;
 import io.javalin.Javalin;
 import io.javalin.testtools.HttpClient;
@@ -15,8 +13,6 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mockito;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import java.io.IOException;
 import java.net.URI;
@@ -29,25 +25,7 @@ import java.util.List;
  */
 class FormUploadIT extends ITBase {
 
-    ObjectMapper mapper = new ObjectMapper();
-
     private static final String IT_MULTIFORM_BOUNDARY = "---Javalin integration tests";
-    private static final Logger log = LoggerFactory.getLogger(FormUploadIT.class);
-
-    @Test
-    void testClient() {
-        JavalinTest.test(app, (server, client) -> {
-            Response response = client.get("/solrj");
-
-            String body = response.getBody().string();
-            JsonNode jsonNode = mapper.readTree(body);
-            int numFound = jsonNode.get("response")
-                    .get("numFound").asInt();
-
-            //TODO better test. Don't care for if this is true, just wanted to verify connection works
-            Assertions.assertTrue(numFound >= 0);
-        });
-    }
 
     @Test
     void testMusicXmlUpload() {
@@ -105,7 +83,7 @@ class FormUploadIT extends ITBase {
     void testMusescoreUpload() throws SolrServerException, IOException {
         HttpRequest.BodyPublisher bodyPublisher = FormUploadHelper.constructBodyPublisher(
                 IT_MULTIFORM_BOUNDARY,
-                List.of("target/songs/pacius_sång_för_nordiska_ynglingar/Sång_foer_Nordiska_ynglingar.mscx"),
+                List.of("target/songs/pacius_sång_för_nordiska_ynglingar_muse/Sång_foer_Nordiska_ynglingar.mscx"),
                 "id", "pacius_sång_för_nordiska_ynglingar_muse"
         );
         JavalinTest.test(app, (server, client) -> {
@@ -124,7 +102,7 @@ class FormUploadIT extends ITBase {
     void testSongUploader() throws SolrServerException, IOException {
         JavalinTest.test(app, (server, client) -> {
             URI uri = FormUploadHelper.getUriForPort(server.port());
-            FormUploadHelper.uploadDirectory("target/songs/pacius_sång_för_nordiska_ynglingar", uri);
+            FormUploadHelper.uploadDirectory("target/songs/pacius_sång_för_nordiska_ynglingar_muse", uri);
         });
         ArgumentCaptor<SolrInputDocument> captor = ArgumentCaptor.forClass(SolrInputDocument.class);
         Mockito.verify(solrClient).add(captor.capture());

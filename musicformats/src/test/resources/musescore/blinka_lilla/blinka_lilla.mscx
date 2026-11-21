@@ -12,7 +12,7 @@
     <open>1</open>
     <metaTag name="arranger"></metaTag>
     <metaTag name="audioComUrl"></metaTag>
-    <metaTag name="composer">Composer / arranger</metaTag>
+    <metaTag name="composer">Trad.</metaTag>
     <metaTag name="copyright"></metaTag>
     <metaTag name="creationDate">2025-04-22</metaTag>
     <metaTag name="lyricist"></metaTag>
@@ -20,11 +20,10 @@
     <metaTag name="movementTitle"></metaTag>
     <metaTag name="platform">Linux</metaTag>
     <metaTag name="source"></metaTag>
-    <metaTag name="sourceRevisionId"></metaTag>
-    <metaTag name="subtitle">Subtitle</metaTag>
+    <metaTag name="subtitle"></metaTag>
     <metaTag name="translator"></metaTag>
     <metaTag name="workNumber"></metaTag>
-    <metaTag name="workTitle">Untitled score</metaTag>
+    <metaTag name="workTitle">Blinka lilla stjärna</metaTag>
     <Order id="orchestra">
       <name>Orchestra</name>
       <instrument id="piano">

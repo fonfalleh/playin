@@ -19,8 +19,8 @@ public class SongSearchHandler implements Handler {
 
     public static final String NO_FILTERING_FACET_VALUE = "All";
 
-    private static final String QUERY_PARAM = "query";
-    private static final String COMPOSER_PARAM = "composer";
+    public static final String QUERY_PARAM = "query";
+    public static final String COMPOSER_PARAM = "composer";
 
     private final SolrClient client;
 
@@ -67,8 +67,8 @@ public class SongSearchHandler implements Handler {
     }
 
     private static JsonQueryRequest buildJsonQuery(Context context) {
-        String query = context.queryParam("query");
-        String composer = context.queryParam("composer");
+        String query = context.queryParam(QUERY_PARAM);
+        String composer = context.queryParam(COMPOSER_PARAM);
 
         JsonQueryRequest request = new JsonQueryRequest()
                 .withParam("hl", true)
