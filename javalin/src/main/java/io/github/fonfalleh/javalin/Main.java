@@ -9,9 +9,9 @@ import io.github.fonfalleh.javalin.lily.LilyHandler;
 import io.github.fonfalleh.javalin.search.SolrJSearchHandler;
 import io.github.fonfalleh.javalin.search.SongSearchHandler;
 import io.github.fonfalleh.playin.indexer.Indexer;
-import io.github.fonfalleh.playin.indexer.enrichers.SolrDocEnricher;
 import io.javalin.Javalin;
 import io.javalin.apibuilder.ApiBuilder;
+import io.javalin.config.JavalinConfig;
 import io.javalin.plugin.bundled.CorsPluginConfig;
 import io.javalin.rendering.template.JavalinJte;
 import org.apache.solr.client.solrj.SolrClient;
@@ -19,7 +19,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.nio.file.Path;
-import java.util.Map;
 
 public class Main {
 
@@ -29,33 +28,34 @@ public class Main {
     static void main() {
         TemplateEngine templateEngine = createTemplateEngine();
 
-        Map<String, SolrDocEnricher> enricherMap = Enrichers.getEnricherMap();
         SolrClient solrClient = SolrClientFactory.getClient();
-        Indexer indexer = new Indexer(enricherMap, solrClient);
-        SongSearchHandler songSearchHandler = new SongSearchHandler(solrClient);
-
-        javalinApp(songSearchHandler, indexer, templateEngine, solrClient).start(7070);
+        javalinApp(templateEngine, solrClient).start(7070);
     }
 
-    // TODO do something clever with consumers of JavalinConfig?
-    public static Javalin javalinApp(SongSearchHandler songSearchHandler, Indexer indexer, TemplateEngine templateEngine, SolrClient solrClient) {
+    public static Javalin javalinApp(TemplateEngine templateEngine, SolrClient solrClient) {
         return Javalin.create(config -> {
             config.bundledPlugins.enableCors(cors -> {
                 cors.addRule(CorsPluginConfig.CorsRule::anyHost); // TODO Eh. Fix sometime?
             });
 
-            config.routes.get("/", songSearchHandler);
-            config.routes.get("/lily", new LilyHandler());
-            config.routes.get("/solrj", new SolrJSearchHandler(songSearchHandler));
-            config.routes.get(FORMUPLOAD, ctx -> ctx.render("formupload.jte"));
-            config.routes.post(FORMUPLOAD, new FormUploadHandler(indexer)); // TODO add redirect?
-
-            config.routes.apiBuilder(() -> ApiBuilder.crud("/song/{id}", new SongCrudHandler(solrClient)));
+            addRoutes(config, solrClient);
 
             config.fileRenderer(new JavalinJte(templateEngine));
 
             config.staticFiles.add("static");
         });
+    }
+
+    protected static void addRoutes(JavalinConfig config, SolrClient solrClient) {
+        SongSearchHandler songSearchHandler = new SongSearchHandler(solrClient);
+        Indexer indexer = new Indexer(Enrichers.getEnricherMap(), solrClient);
+
+        config.routes.get("/", songSearchHandler);
+        config.routes.get("/lily", new LilyHandler());
+        config.routes.get("/solrj", new SolrJSearchHandler(songSearchHandler));
+        config.routes.get(FORMUPLOAD, ctx -> ctx.render("formupload.jte"));
+        config.routes.post(FORMUPLOAD, new FormUploadHandler(indexer)); // TODO add redirect?
+        config.routes.apiBuilder(() -> ApiBuilder.crud("/song/{id}", new SongCrudHandler(solrClient)));
     }
 
     public static TemplateEngine createTemplateEngine() {
