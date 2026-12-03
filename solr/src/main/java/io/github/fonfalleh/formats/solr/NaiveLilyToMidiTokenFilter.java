@@ -28,7 +28,7 @@ public class NaiveLilyToMidiTokenFilter extends TokenFilter {
         if (input.incrementToken()) {
             int pitch;
             //termAtt.buffer() might return garbage data after buffer[length]...
-            while (true) {
+            while (true) { // TODO why a loop? Can't remember. To skip "invalid" tokens?
                 char[] buffer = Arrays.copyOf(termAtt.buffer(), termAtt.length());
                 pitch = LilyToMidi.lilyPitchToMidiPitch(buffer);
                 if (pitch != -1) {

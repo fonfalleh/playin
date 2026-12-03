@@ -1229,8 +1229,11 @@ Goals
   - Id generation / statekeeping is still somewhat an issue if one wants to change things without nuking index everytime
   - Make Docker image for just uploading folders? This might actually be easier than making things work on more OSes
     - Or, just create a indexing thing that does no parsing locally, i.e. use formupload. That's simple enough. (Right?)
+      - Easy! But only tested as part of IT in javalin.
+      - https://wiremock.org/ - something basic listening for post?
 - Make it easy to have remote instance
   - Auth/z?
+    - https://javalin.io/tutorials/auth-example Basic auth. Also easy to hardcode auth tokens.
     - Multitenant? Different cores/collections depending on user NOTE: Searching multiple collections in one query requires solr cloud
   - TLS ... javalin probably/hopefully has something nice?
 - More statekeeping than just writing to solr?
@@ -1239,11 +1242,15 @@ Goals
   - version-controllable index?
   - save uploads in folder structure that mirrors what indexer wants?
     - This feels like the winner
-- Gherkin tests as documentation?
+- tests as documentation
+  - See ITs
+  - Gherkin? Eh, maybe later.
 - More features!
   - Better presentation than title + composer
   - Highlighting?
   - "IR" format for cooler retrieval of match in file
+    - Review Analysis to allow new format? (But make it compatible with midi? Or best to have its own field?)
+    - Review the analysis classes. Lot's of TODOs and uncertanties.
     - Contain measure count etc
       - Regex analyzer for removing tokens? Or clean at the same time as translating note names. (See repeated notes in relative pitch filter)  
     - have lily as base-format in solr field, convert as part of analysis (i.e. display note names, use midi notes behind the scenes.)
