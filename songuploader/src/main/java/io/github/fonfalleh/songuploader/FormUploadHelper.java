@@ -21,7 +21,7 @@ public class FormUploadHelper {
         return URI.create("http://localhost:" + port + "/formupload");
     }
 
-    public static void uploadDirectory(String path, URI uri) {
+    public static void uploadOneDirectory(String path, URI uri) {
         Optional<List<String>> filePaths = getFilePathsUnder(path);
 
         if (filePaths.isEmpty()) return;
@@ -57,14 +57,14 @@ public class FormUploadHelper {
         return Optional.of(filePaths);
     }
 
-    public static void uploadChildDirectories(String path, URI uri) {
+    public static void uploadSubdirectories(String path, URI uri) {
         Optional<List<String>> directories = getFilePathsUnder(path);
         if (directories.isEmpty()) {
             return;
         }
         for (String dir : directories.get()) {
             try {
-                uploadDirectory(dir, uri);
+                uploadOneDirectory(dir, uri);
             } catch (RuntimeException e) {
                 log.warn("Error when trying to upload dir {}.", dir, e);
             }

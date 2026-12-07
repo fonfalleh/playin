@@ -102,7 +102,7 @@ class FormUploadIT extends ITBase {
     void testSongUploader() throws SolrServerException, IOException {
         JavalinTest.test(app, (server, client) -> {
             URI uri = FormUploadHelper.getUriForPort(server.port());
-            FormUploadHelper.uploadDirectory("target/songs/pacius_sång_för_nordiska_ynglingar_muse", uri);
+            FormUploadHelper.uploadOneDirectory("target/songs/pacius_sång_för_nordiska_ynglingar_muse", uri);
         });
         ArgumentCaptor<SolrInputDocument> captor = ArgumentCaptor.forClass(SolrInputDocument.class);
         Mockito.verify(solrClient).add(captor.capture());

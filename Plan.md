@@ -1238,10 +1238,14 @@ Goals
   - TLS ... javalin probably/hopefully has something nice?
 - More statekeeping than just writing to solr?
   - Have page for modifying metadata?
+    - Use APIs internally? Or rather use the handlers.
+  - Have way to "override" parsed things? / Save edits?
+    - Override-file? Could be nice.
   - Have DB? But nice to not need more things running
   - version-controllable index?
   - save uploads in folder structure that mirrors what indexer wants?
-    - This feels like the winner
+    - This feels like the winner, probably easiest to implement. Needs some data-dir with write access. TODO try things out in docker for simplicity.
+    - Or just... save json to disk? Or... in db?
 - tests as documentation
   - See ITs
   - Gherkin? Eh, maybe later.
@@ -1250,7 +1254,7 @@ Goals
   - Highlighting?
   - "IR" format for cooler retrieval of match in file
     - Review Analysis to allow new format? (But make it compatible with midi? Or best to have its own field?)
-    - Review the analysis classes. Lot's of TODOs and uncertanties.
+    - Review the analysis classes. Lot's of TODOs and uncertainties.
     - Contain measure count etc
       - Regex analyzer for removing tokens? Or clean at the same time as translating note names. (See repeated notes in relative pitch filter)  
     - have lily as base-format in solr field, convert as part of analysis (i.e. display note names, use midi notes behind the scenes.)

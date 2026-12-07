@@ -5,10 +5,28 @@ import java.net.URI;
 public class Main {
 
     static void main(String[] args) {
-        //TODO better arg handling
-        if (args.length >= 2 && args[0].equals("formupload")) {
-            String formuploadURIString = args.length >= 3 ? args[2] : "http://localhost:7070/formupload";
-            FormUploadHelper.uploadDirectory(args[1], URI.create(formuploadURIString));
+
+        boolean recursive = false;
+        String url = "http://localhost:7070/formupload";
+        String path = null;
+
+        for (int i = 0; i < args.length; i++) {
+            switch (args[i]) {
+                case "-r" -> recursive = true; // TODO not really recursive...
+                case "-u" -> url = args[++i];
+                default -> path = args[i];
+            }
+        }
+
+        if (path == null) {
+            return;
+        }
+
+        URI uri = URI.create(url);
+        if (recursive) {
+            FormUploadHelper.uploadSubdirectories(path, uri);
+        } else {
+            FormUploadHelper.uploadOneDirectory(path, uri);
         }
     }
 }

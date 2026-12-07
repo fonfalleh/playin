@@ -32,7 +32,7 @@ public class SongSearchIT extends ITBase {
         Javalin indexApp = newAppInstance();
 
         JavalinTest.test(indexApp, (server, client) -> {
-            FormUploadHelper.uploadChildDirectories( // TODO doesn't listen to errors in solr, just fire and forget
+            FormUploadHelper.uploadSubdirectories( // TODO doesn't listen to errors in solr, just fire and forget
                     new File("target/songs").getPath(),
                     FormUploadHelper.getUriForPort(server.port()));
         });
