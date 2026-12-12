@@ -1275,3 +1275,10 @@ Some requirements:
 
 
 Also, new Solr minor version? Seems not so small tough- 
+
+----
+# 2026-12-09
+
+Some thinking, some troubleshooting about solrcloud... Regrettably, the solr documentation has old lies about managing cloud clusters... Or does it?
+
+A little hard to make out. Trying things out.

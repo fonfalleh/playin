@@ -15,6 +15,19 @@ services:
       SOLR_OPTS: -agentlib:jdwp=transport=dt_socket,address=*:8000,server=y,suspend=n
       # For verbose output of solr scripts
       # VERBOSE: yes
+      ZK_HOST: "zoo:2181"
+    depends_on:
+      - zoo
+
+  zoo:
+    image: zookeeper:3.9.4
+    networks:
+      - playin-net
+    environment:
+      ZOO_4LW_COMMANDS_WHITELIST: "mntr,conf,ruok"
+    ports:
+      - "2181:2181"
+
   javalin:
     image: playin-javalin:latest
     hostname: "playin-javalin"
