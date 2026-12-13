@@ -38,6 +38,10 @@ class FormUploadIT extends ITBase {
         JavalinTest.test(app, (server, client) -> {
             Response response = postMultiPartForm(server, client, bodyPublisher);
             Assertions.assertEquals(200, response.code());
+
+            // Delete because it interferes with other ITs
+            // FIXME
+            client.delete("/song/blinka_xml");
         });
     }
 

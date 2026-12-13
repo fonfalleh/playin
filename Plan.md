@@ -1282,3 +1282,24 @@ Also, new Solr minor version? Seems not so small tough-
 Some thinking, some troubleshooting about solrcloud... Regrettably, the solr documentation has old lies about managing cloud clusters... Or does it?
 
 A little hard to make out. Trying things out.
+
+... (later) ...
+So, running integrationtests now take ~30s instead of ~15s, which is a pain.
+Most of the time seems to be spent waiting for docker. Running only the test classes seems like it's no slowdown:
+`mvn failsafe:integration-test -P IT` (also have to modify ports in either compose file or pom file (ITs expect 9983 instead of 8983)).
+
+Admittedly, the way it's set up might be really stupid, but starting solr will always be faster than starting zookeeper AND solr, so some slowdown is expected.
+
+Perhaps it would be better to have config upload and collection creations along with waits inside of javalin instead, but then there is some additional overhead per test instead, but it shouldn't be _that_ big.
+
+Perhaps also write the docker image to handle both standalone and cloud, and run most things in standalone? Then local development and testing is nice.
+
+Or is cloud worth it? It would enable "native" cross collection search, which can enable multitenancy and such, which is ... I dunno. A fun learning opportunity? Probably won't be a dealbreaker in any case.
+
+What would the alternatives be for cross collection search?
+1) Migrate to OpenSearch? Let's not start a search engine migration for funsies at this stage.
+2) Do multiple searches, combine results? That's... less problems upfront? :) But might get hacky.
+3) Revisit. Do we even want that?
+4) Keep everything in one core, just use filters.
+
+Well. Many possibilities, but what's actually wanted? Would be more fun to actually work on search functionality and presentation rather than thinking of scalability :P 
