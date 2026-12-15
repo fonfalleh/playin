@@ -70,13 +70,6 @@
                                     </includes>
                                     <filtering>true</filtering>
                                 </resource>
-                                <resource>
-                                    <directory>src/main/resources</directory>
-                                    <includes>
-                                        <include>**/solrconfig.xml</include>
-                                    </includes>
-                                    <filtering>true</filtering>
-                                </resource>
                             </resources>
                             <outputDirectory>target</outputDirectory>
                         </configuration>

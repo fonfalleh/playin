@@ -226,7 +226,7 @@
                         <version>3.5.3</version>
                         <configuration>
                             <systemPropertyVariables>
-                                <solr.port>9983</solr.port>
+                                <solr.port>7983</solr.port>
                             </systemPropertyVariables>
                         </configuration>
                         <executions>
@@ -241,6 +241,9 @@
                     <plugin>
                         <groupId>io.fabric8</groupId>
                         <artifactId>docker-maven-plugin</artifactId>
+                        <configuration>
+                            <autoCreateCustomNetworks>true</autoCreateCustomNetworks>
+                        </configuration>
                         <executions>
                             <execution>
                                 <id>docker-start</id>
@@ -251,18 +254,45 @@
                                 <configuration>
                                     <images>
                                         <image>
+                                            <name>zookeeper:3.9.4</name>
+                                            <alias>zoo</alias>
+                                            <run>
+                                                <autoRemove>true</autoRemove>
+                                                <ports>
+                                                    <port>2181:2181</port>
+                                                </ports>
+                                                <env>
+                                                    <ZOO_4LW_COMMANDS_WHITELIST>mntr,conf,ruok</ZOO_4LW_COMMANDS_WHITELIST>
+                                                </env>
+                                                <network>
+                                                    <name>playin-it</name>
+                                                    <mode>custom</mode>
+                                                    <alias>zoo</alias>
+                                                </network>
+                                            </run>
+                                        </image>
+                                        <image>
+                                            <alias>solr</alias>
                                             <name>playin-solr</name>
                                             <run>
-                                                <autoRemove>false</autoRemove>
+                                                <autoRemove>true</autoRemove>
                                                 <ports>
-                                                    <port>9983:8983</port>
+                                                    <port>7983:8983</port>
                                                 </ports>
+                                                <env>
+                                                    <ZK_HOST>zoo:2181</ZK_HOST>
+                                                </env>
                                                 <wait>
                                                     <healthy>true</healthy>
                                                 </wait>
+                                                <network>
+                                                    <name>playin-it</name>
+                                                    <mode>custom</mode>
+                                                </network>
                                             </run>
                                         </image>
                                     </images>
+                                    <showLogs>true</showLogs>
                                     <containerNamePattern>%n-it</containerNamePattern>
                                 </configuration>
                             </execution>
@@ -276,6 +306,7 @@
                                     <images>
                                         <image>
                                             <name>playin-solr</name>
+                                            <name>zookeeper</name>
                                         </image>
                                     </images>
                                     <containerNamePattern>%n-it</containerNamePattern>
