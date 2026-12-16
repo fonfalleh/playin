@@ -15,8 +15,10 @@ services:
       SOLR_OPTS: -agentlib:jdwp=transport=dt_socket,address=*:8000,server=y,suspend=n
       # For verbose output of solr scripts
       # VERBOSE: yes
-      ZK_HOST: "zoo:2181"
-    depends_on: [ zoo ]
+
+      # Include ZK_HOST env var to start in cloud mode
+#      ZK_HOST: "zoo:2181"
+#    depends_on: [ zoo ]
 
   zoo:
     image: zookeeper:3.9.4

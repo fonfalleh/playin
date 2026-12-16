@@ -1303,3 +1303,8 @@ What would the alternatives be for cross collection search?
 4) Keep everything in one core, just use filters.
 
 Well. Many possibilities, but what's actually wanted? Would be more fun to actually work on search functionality and presentation rather than thinking of scalability :P 
+
+... (later still) ...
+So I made cloud work both via compose.yml and for ITs in javalins pom, but commented out the parts that starts in cloud mode, so that dev and tests run faster.
+When/if actually making use of cloud features it obviously needs to be enabled, but for now I'd rather keep it standalone for development.
+All in all, it would have been much easier to wrap docker compose in a script rather than using the maven docker plugin for running things. Perhaps I'll do that later, but I already had the plugin for building images, so might as well keep it this way. Learned a little, tried some things.

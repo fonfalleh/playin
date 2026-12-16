@@ -253,6 +253,7 @@
                                 <phase>pre-integration-test</phase>
                                 <configuration>
                                     <images>
+                                        <!-- uncomment to run with cloud
                                         <image>
                                             <name>zookeeper:3.9.4</name>
                                             <alias>zoo</alias>
@@ -271,6 +272,7 @@
                                                 </network>
                                             </run>
                                         </image>
+                                        -->
                                         <image>
                                             <alias>solr</alias>
                                             <name>playin-solr</name>
@@ -280,7 +282,9 @@
                                                     <port>7983:8983</port>
                                                 </ports>
                                                 <env>
+                                                    <!-- Uncomment to run with cloud
                                                     <ZK_HOST>zoo:2181</ZK_HOST>
+                                                    -->
                                                 </env>
                                                 <wait>
                                                     <healthy>true</healthy>
