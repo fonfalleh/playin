@@ -1308,3 +1308,20 @@ Well. Many possibilities, but what's actually wanted? Would be more fun to actua
 So I made cloud work both via compose.yml and for ITs in javalins pom, but commented out the parts that starts in cloud mode, so that dev and tests run faster.
 When/if actually making use of cloud features it obviously needs to be enabled, but for now I'd rather keep it standalone for development.
 All in all, it would have been much easier to wrap docker compose in a script rather than using the maven docker plugin for running things. Perhaps I'll do that later, but I already had the plugin for building images, so might as well keep it this way. Learned a little, tried some things.
+
+# 2026-12-20
+Soon need to have an opinion on how to handle split voices, and have more specific edge case tests rather than using real music.
+
+Things which need more explicit thought put into (and tests, and fixes):
+- split voices, and how to handle them
+- lyrics for different voices
+- ties - don't "double" the note
+- repeats, DC, coda, fine, etc.
+- grace notes
+
+For split voices, just looking at what's generated in juljul, it seems like some puzzling is needed.
+I'm thinking one should create one "track" per split voice, e.g. for B22, include all voice 1 notes, except when there's a voice 2 note at the same time. Could be easy to handle most simple cases, but could get annoing fast if there are different rythms.
+At a quick glance, the only way to see that they are on the same time in the generated xml is to see the x-offset, which is ... annoying.
+
+Also, scary (?) thought: Am I overfitting xml handling to how musescore does it?
+TODO find examples of musicxml not generated with musescore?

@@ -43,7 +43,7 @@ public class MXML {
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static class Measure {
         @JsonProperty("number")
-        int number;
+        public int number;
 
         @JacksonXmlProperty(localName = "note")
         @JacksonXmlElementWrapper(useWrapping = false)
